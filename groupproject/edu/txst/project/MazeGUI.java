@@ -42,6 +42,13 @@ public class MazeGUI extends JFrame {
 					case KeyEvent.VK_RIGHT -> engine.movePlayer(0, 1);
 				}
 				gamePanel.repaint();
+				// Team 19 Custom Feature: Coin Counter
+				// Update the display using the total number of coins collected.
+				// Regular yellow coins count as 1 coin.
+				// Orange Super Coins count as 3 coins.
+				// This total will also be used for the final score.
+				infoPanel.setInfoCoins(engine.getTotalCoins());
+				
 
 				// Check for victory
 				if (engine.playerWins()) {
@@ -170,6 +177,11 @@ public class MazeGUI extends JFrame {
 				case 0 -> g.setColor(Color.LIGHT_GRAY); // Floor
 				case 1 -> g.setColor(Color.DARK_GRAY); // Wall
 				case 2 -> g.setColor(Color.YELLOW); // Coin
+				// Team 19 Custom Feature: Super Coin
+				// Regular coins are yellow, but Super Coins are orange.
+				// This helps the player identify the special collectible.
+				// Tile number 7 represents a Super Coin worth 3 regular coins.
+				case 7 -> g.setColor(Color.ORANGE); // Super Coin
 				case 5 -> g.setColor(Color.MAGENTA); // Exit
 				case 6 -> g.setColor(Color.BLUE); // Player
 				default -> g.setColor(Color.BLACK);
