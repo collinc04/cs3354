@@ -82,21 +82,17 @@ public class MazeGUI extends JFrame {
                 gamePanel.repaint();
 
                 if (engine.playerWins()) {
-                    int score = (engine.getSteps() * -1)
-                            + (engine.getCoins() * 5);
+	                int steps = infoPanel.getInfoSteps();
+	                int coins = infoPanel.getInfoCoins();
+	                int score = (steps * -1) + (coins * 5);
 
-                    JOptionPane.showMessageDialog(
-                            MazeGUI.this,
-                            "Congratulations! You found the exit!"
-                                    + "\nSteps: " + engine.getSteps()
-                                    + "\nCoins: " + engine.getCoins()
-                                    + "\nFinal Score: " + score,
-                            "Level Complete",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
+	            JOptionPane.showMessageDialog(MazeGUI.this,
+			        "Congratulations! You found the exit.\nYour score: " + score + " points",
+			        "Level Complete", JOptionPane.INFORMATION_MESSAGE);
 
-                    engine = null;
-                    resetItem.setEnabled(true);
+	            // Optional: Disable engine to prevent movement after win
+	            engine = null;
+	            resetItem.setEnabled(false);
                 }
             }
         });
@@ -219,8 +215,15 @@ public class MazeGUI extends JFrame {
         public void setInfoCoins(int coins) {
             infoCoins.setText(Integer.toString(coins));
         }
-    }
 
+        public int getInfoSteps() {
+            return Integer.parseInt(infoSteps.getText());
+        }
+
+        public int getInfoCoins() {
+            return Integer.parseInt(infoCoins.getText());
+        }
+    }
     /**
      * Renders the maze grid and its tile types.
      */
