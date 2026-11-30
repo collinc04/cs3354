@@ -61,45 +61,45 @@ public class GameEngine {
      * @return true if game has been won, false if it has not (standing on exit tile)
      */
     public boolean playerWins() {
-        return exitRow != -1
-                && playerRow == exitRow
-                && playerCol == exitCol;
+	return exitRow >= 0 && exitCol >= 0
+			&& playerRow == exitRow
+			&& playerCol == exitCol;
     }
-
     /**
      * Locates the players spawnpoint or current position and marks them with global variables to store coordinates
      */
     private void findPlayer() {
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLUMNS; c++) {
-                if (board.getCell(r, c) == PLAYER) {
-                    playerRow = r;
-                    playerCol = c;
-                    underlyingTile = FLOOR;
-                    return;
-                }
-            }
-        }
-
+	playerRow = -1;
+	playerCol = -1;
+	for (int r = 0; r < 6; r++) {
+		for (int c = 0; c < 10; c++) {
+			if (board.getCell(r, c) == PLAYER) {
+				playerRow = r;
+				playerCol = c;
+				return;
+			}
+		}
+	}
+        
         throw new IllegalArgumentException("The level has no player starting position.");
-    }
-
+}
     /**
      * Locates the exit tile and sets the exit Row and exit Col variables
      */
     private void findExit() {
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLUMNS; c++) {
-                if (board.getCell(r, c) == EXIT) {
-                    exitRow = r;
-                    exitCol = c;
-                    return;
-                }
-            }
-        }
-
-        throw new IllegalArgumentException("The level has no exit.");
-    }
+	exitRow = -1;
+	exitCol = -1;
+	for (int r = 0; r < 6; r++) {
+		for (int c = 0; c < 10; c++) {
+			if (board.getCell(r, c) == EXIT) {
+				exitRow = r;
+				exitCol = c;
+				return;
+			}
+		}
+	}
+    throw new IllegalArgumentException("The level has no exit.");
+}
 
     /**
      * Moves the player one tile and applies a conveyor belt movement if needed.
