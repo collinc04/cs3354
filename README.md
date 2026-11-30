@@ -1,5 +1,7 @@
 # cs3354
 
+<img src="media/Board.png">
+
 To compile this project run these commands from /src: <br>
 
 > javac -d . *.java <br>
@@ -13,6 +15,8 @@ To regenerate docs: <br>
 > javadoc -d docs *.java <br>
 
 # Our feature: Conveyor belts
+
+<img src="media/Conveyor.png">
 
 There are four kinds of conveyor belts. Each conveyor belt pushes you in one direction.
 You can tell the direction based on the arrow on it. When they are stepped on conveyor belts push
