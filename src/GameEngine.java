@@ -179,6 +179,7 @@ public class GameEngine {
 
         if (destinationTile == COIN) {
             playerCoins++;
+            destinationTile = 0;
         }
 
         // Restore the tile that was underneath the player.
